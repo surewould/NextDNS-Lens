@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "NextDNS Lens",
+  "version": "2.0.0",
+  "description": "See which domains on a page are blocked by NextDNS and why, allowlist them in one click, then flush the DNS/host cache and sockets and reload.",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "scripting",
+    "contextMenus",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "chrome://net-internals/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://my.nextdns.io/*/logs"],
+      "js": ["logs-filter.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "NextDNS Lens",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "commands": {
+    "flush-now": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Flush DNS/host cache + sockets and reload the current tab"
+    }
+  }
+}
